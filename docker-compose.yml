@@ -1,0 +1,19 @@
+services:
+  fastapi-app:
+    build: .
+    container_name: fastapi-dashboard-container
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - apps_network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=apps_network"
+      - "traefik.http.routers.fastapi-dashboard-router.entrypoints=web"
+      - "traefik.http.routers.fastapi-dashboard-router.rule=PathPrefix(`/fastapi-dashboard`)"
+      - "traefik.http.services.fastapi-dashboard-service.loadbalancer.server.port=8000"
+
+networks:
+  apps_network:
+    external: true
